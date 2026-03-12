@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Diety | Progress Tracker</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f4f6f9;
+}
+
+.card{
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.title{
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-light bg-white shadow-sm">
+<div class="container">
+
+<h4 class="mb-0">📈 Progress Tracker</h4>
+
+<a href="{% url 'logout' %}" class="btn btn-danger">
+Logout
+</a>
+
+</div>
+</nav>
+
+
+<div class="container mt-5">
+
+<h1 class="text-center title mb-4">📈 Track Your Progress</h1>
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card p-4">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label">Enter Current Weight (kg)</label>
+
+<input type="number" class="form-control" name="weight" required>
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-primary btn-lg">
+Save Progress
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<!-- Progress Table -->
+
+<div class="card p-4">
+
+<h3 class="mb-3">Your Progress History</h3>
+
+<table class="table table-striped">
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Weight</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for item in data %}
+
+<tr>
+<td>{{ item.created_at }}</td>
+<td>{{ item.weight }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="text-center mt-4">
+
+<a href="{% url 'diet' %}" class="btn btn-success me-3">
+⬅ Back to Calculator
+</a>
+
+<a href="{% url 'diet_plan' %}" class="btn btn-warning">
+🥗 View Diet Plan
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
